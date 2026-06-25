@@ -1,0 +1,131 @@
+<Window x:Class="ScreenPen.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ScreenPen 设置" Width="500" Height="480"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#FF2D2D30"
+        Foreground="White">
+
+    <Window.Resources>
+        <Style TargetType="Label">
+            <Setter Property="Foreground" Value="#FFCCCCCC"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#FF3C3C3F"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#FF555555"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20">
+            <TextBlock Text="快捷键设置" FontSize="16" FontWeight="Bold"
+                       Margin="0,0,0,15"/>
+
+            <Grid Margin="0,5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="180"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="60"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="36"/>
+                    <RowDefinition Height="36"/>
+                    <RowDefinition Height="36"/>
+                    <RowDefinition Height="36"/>
+                    <RowDefinition Height="36"/>
+                    <RowDefinition Height="36"/>
+                    <RowDefinition Height="36"/>
+                    <RowDefinition Height="36"/>
+                </Grid.RowDefinitions>
+
+                <Label Grid.Row="0" Grid.Column="0" Content="唤起/隐藏窗口" VerticalAlignment="Center"/>
+                <TextBox x:Name="TxtToggleWindow" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center"/>
+                <Button Grid.Row="0" Grid.Column="2" Content="修改" Click="BtnChange_ToggleWindow_Click"
+                        Background="#FF007ACC" Foreground="White" BorderThickness="0" Height="26"/>
+
+                <Label Grid.Row="1" Grid.Column="0" Content="新建页面" VerticalAlignment="Center"/>
+                <TextBox x:Name="TxtNewPage" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center"/>
+                <Button Grid.Row="1" Grid.Column="2" Content="修改" Click="BtnChange_NewPage_Click"
+                        Background="#FF007ACC" Foreground="White" BorderThickness="0" Height="26"/>
+
+                <Label Grid.Row="2" Grid.Column="0" Content="撤销" VerticalAlignment="Center"/>
+                <TextBox x:Name="TxtUndo" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center"/>
+                <Button Grid.Row="2" Grid.Column="2" Content="修改" Click="BtnChange_Undo_Click"
+                        Background="#FF007ACC" Foreground="White" BorderThickness="0" Height="26"/>
+
+                <Label Grid.Row="3" Grid.Column="0" Content="重做" VerticalAlignment="Center"/>
+                <TextBox x:Name="TxtRedo" Grid.Row="3" Grid.Column="1" VerticalAlignment="Center"/>
+                <Button Grid.Row="3" Grid.Column="2" Content="修改" Click="BtnChange_Redo_Click"
+                        Background="#FF007ACC" Foreground="White" BorderThickness="0" Height="26"/>
+
+                <Label Grid.Row="4" Grid.Column="0" Content="橡皮擦模式" VerticalAlignment="Center"/>
+                <TextBox x:Name="TxtEraser" Grid.Row="4" Grid.Column="1" VerticalAlignment="Center"/>
+                <Button Grid.Row="4" Grid.Column="2" Content="修改" Click="BtnChange_Eraser_Click"
+                        Background="#FF007ACC" Foreground="White" BorderThickness="0" Height="26"/>
+
+                <Label Grid.Row="5" Grid.Column="0" Content="截图到剪贴板" VerticalAlignment="Center"/>
+                <TextBox x:Name="TxtClipboard" Grid.Row="5" Grid.Column="1" VerticalAlignment="Center"/>
+                <Button Grid.Row="5" Grid.Column="2" Content="修改" Click="BtnChange_Clipboard_Click"
+                        Background="#FF007ACC" Foreground="White" BorderThickness="0" Height="26"/>
+
+                <Label Grid.Row="6" Grid.Column="0" Content="导出 PDF" VerticalAlignment="Center"/>
+                <TextBox x:Name="TxtExportPdf" Grid.Row="6" Grid.Column="1" VerticalAlignment="Center"/>
+                <Button Grid.Row="6" Grid.Column="2" Content="修改" Click="BtnChange_ExportPdf_Click"
+                        Background="#FF007ACC" Foreground="White" BorderThickness="0" Height="26"/>
+
+                <Label Grid.Row="7" Grid.Column="0" Content="退出应用" VerticalAlignment="Center"/>
+                <TextBox x:Name="TxtQuit" Grid.Row="7" Grid.Column="1" VerticalAlignment="Center"/>
+                <Button Grid.Row="7" Grid.Column="2" Content="修改" Click="BtnChange_Quit_Click"
+                        Background="#FF007ACC" Foreground="White" BorderThickness="0" Height="26"/>
+            </Grid>
+
+            <Separator Background="#FF555555" Margin="0,20,0,15"/>
+
+            <TextBlock Text="其他设置" FontSize="16" FontWeight="Bold"
+                       Margin="0,0,0,15"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <Label Content="撤销深度:" Width="100" VerticalAlignment="Center"/>
+                <TextBox x:Name="TxtUndoDepth" Width="80" IsReadOnly="False"
+                         Background="#FF3C3C3F" Foreground="White"
+                         BorderBrush="#FF555555"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <Label Content="PDF 导出质量:" Width="100" VerticalAlignment="Center"/>
+                <ComboBox x:Name="CmbPdfQuality" Width="120" Background="#FF3C3C3F"
+                          Foreground="White">
+                    <ComboBoxItem Content="标清"/>
+                    <ComboBoxItem Content="高清"/>
+                    <ComboBoxItem Content="原画" IsSelected="True"/>
+                </ComboBox>
+            </StackPanel>
+
+            <CheckBox x:Name="ChkStartMinimized" Content="启动时最小化到系统托盘"
+                      Margin="0,8"/>
+            <CheckBox x:Name="ChkAutoStart" Content="开机自启（写入启动文件夹）"
+                      Margin="0,5"/>
+
+            <Separator Background="#FF555555" Margin="0,20,0,15"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="取消" Width="80" Height="32" Margin="0,0,10,0"
+                        Background="#FF555555" Foreground="White" BorderThickness="0"
+                        Click="BtnCancel_Click"/>
+                <Button Content="保存" Width="80" Height="32"
+                        Background="#FF007ACC" Foreground="White" BorderThickness="0"
+                        Click="BtnSave_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

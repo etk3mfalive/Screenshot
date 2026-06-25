@@ -1,0 +1,148 @@
+<UserControl x:Class="ScreenPen.Controls.Toolbar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="48" Width="Auto"
+             MouseLeftButtonDown="Toolbar_MouseLeftButtonDown"
+             MouseMove="Toolbar_MouseMove"
+             MouseLeftButtonUp="Toolbar_MouseLeftButtonUp">
+
+    <UserControl.Resources>
+        <Style TargetType="Button" x:Key="ToolButton">
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Margin" Value="2,0"/>
+            <Setter Property="Background" Value="#44FFFFFF"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6"
+                                BorderThickness="0">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#66FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#88FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ToggleButton" x:Key="ToolToggleButton">
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Margin" Value="2,0"/>
+            <Setter Property="Background" Value="#44FFFFFF"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6"
+                                BorderThickness="1"
+                                BorderBrush="Transparent"
+                                x:Name="border">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#FF4488FF"/>
+                                <Setter Property="Background" Value="#664488FF"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#66FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Border Background="#CC2D2D30" CornerRadius="10" Padding="6,4">
+        <StackPanel Orientation="Horizontal">
+            <!-- 笔刷类型 -->
+            <ToggleButton x:Name="BtnBallpoint" Style="{StaticResource ToolToggleButton}"
+                          Content="✏" ToolTip="圆珠笔" IsChecked="True"
+                          Click="BtnBallpoint_Click"/>
+            <ToggleButton x:Name="BtnHighlighter" Style="{StaticResource ToolToggleButton}"
+                          Content="🖊" ToolTip="荧光笔"
+                          Click="BtnHighlighter_Click"/>
+            <ToggleButton x:Name="BtnFountainPen" Style="{StaticResource ToolToggleButton}"
+                          Content="✒" ToolTip="钢笔"
+                          Click="BtnFountainPen_Click"/>
+            <ToggleButton x:Name="BtnPencil" Style="{StaticResource ToolToggleButton}"
+                          Content="✐" ToolTip="铅笔"
+                          Click="BtnPencil_Click"/>
+
+            <Separator Width="1" Margin="6,4" Background="#55FFFFFF"/>
+
+            <!-- 笔刷大小滑块（非线性：0-100% → 0.5-50px） -->
+            <Slider x:Name="SizeSlider" Width="60" Minimum="0" Maximum="100" Value="15"
+                    Margin="4,0" VerticalAlignment="Center"
+                    ValueChanged="SizeSlider_ValueChanged"/>
+            <TextBlock x:Name="SizeLabel" Text="3" Foreground="White"
+                       VerticalAlignment="Center" Width="20" TextAlignment="Center"
+                       FontSize="11"/>
+
+            <Separator Width="1" Margin="6,4" Background="#55FFFFFF"/>
+
+            <!-- 颜色面板 -->
+            <ItemsControl x:Name="ColorPanel" Margin="4,0">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+
+            <Button Style="{StaticResource ToolButton}" Content="+" ToolTip="添加颜色"
+                    Click="BtnAddColor_Click" FontSize="16"/>
+
+            <Separator Width="1" Margin="6,4" Background="#55FFFFFF"/>
+
+            <!-- 工具按钮 -->
+            <Button Style="{StaticResource ToolButton}" Content="↩" ToolTip="撤销 (Ctrl+Z)"
+                    Click="BtnUndo_Click"/>
+            <Button Style="{StaticResource ToolButton}" Content="↪" ToolTip="重做 (Ctrl+Y)"
+                    Click="BtnRedo_Click"/>
+
+            <ToggleButton x:Name="BtnEraser" Style="{StaticResource ToolToggleButton}"
+                          Content="🧹" ToolTip="橡皮擦 (Ctrl+Shift+E)"
+                          Click="BtnEraser_Click"/>
+
+            <Separator Width="1" Margin="6,4" Background="#55FFFFFF"/>
+
+            <!-- 页面操作 -->
+            <Button Style="{StaticResource ToolButton}" Content="📋" ToolTip="复制到剪贴板"
+                    Click="BtnClipboard_Click"/>
+            <Button Style="{StaticResource ToolButton}" Content="📄" ToolTip="新建页面"
+                    Click="BtnNewPage_Click"/>
+            <Button Style="{StaticResource ToolButton}" Content="📑" ToolTip="导出 PDF (Ctrl+Shift+S)"
+                    Click="BtnExportPdf_Click"/>
+
+            <Separator Width="1" Margin="6,4" Background="#55FFFFFF"/>
+
+            <!-- 设置 & 退出 -->
+            <Button Style="{StaticResource ToolButton}" Content="⚙" ToolTip="设置"
+                    Click="BtnSettings_Click"/>
+            <Button Style="{StaticResource ToolButton}" Content="✕" ToolTip="隐藏到托盘"
+                    Click="BtnHide_Click"
+                    Foreground="#FFFF6666"/>
+        </StackPanel>
+    </Border>
+</UserControl>

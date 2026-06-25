@@ -1,0 +1,26 @@
+﻿<Window x:Class="ScreenPen.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:ScreenPen.Controls"
+        Title="ScreenPen" 
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Topmost="True"
+        ShowInTaskbar="False"
+        Background="Transparent"
+        WindowState="Normal"
+        Focusable="True"
+        KeyDown="Window_KeyDown">
+
+    <Grid x:Name="RootGrid" Background="#01000000">
+        <!-- 绘制画布（透明，实时桌面穿透可见） -->
+        <controls:DrawCanvas x:Name="DrawCanvasControl"
+                             Background="Transparent"/>
+
+        <!-- 浮动工具栏 — 顶层，直接放 Grid 中 -->
+        <controls:Toolbar x:Name="ToolbarControl"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Top"
+                          Margin="0,10,0,0"/>
+    </Grid>
+</Window>
