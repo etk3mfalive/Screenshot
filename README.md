@@ -66,12 +66,12 @@
 
 | 操作 | 默认快捷键 |
 |------|-----------|
-| 唤起/隐藏标注窗口 | `Ctrl + Shift + D` |
-| 新建页面 | `Ctrl + Shift + N` |
+| 唤起/隐藏标注窗口 | `Ctrl + D` |
+| 新建页面 | `Ctrl + N` |
 | 撤销 | `Ctrl + Z` |
 | 重做 | `Ctrl + Y` |
-| 橡皮擦模式（切换） | `Ctrl + Shift + E` |
-| 截图到剪贴板 | `Ctrl + Shift + C` |
+| 橡皮擦模式（切换） | `Ctrl + E` |
+| 截图到剪贴板 | `Ctrl + S` |
 | 导出全部页面 PDF | `Ctrl + Shift + S` |
 | 退出应用 | `Ctrl + Shift + Q` |
 | 增大/减小笔刷或橡皮 | `Ctrl + 滚轮` |

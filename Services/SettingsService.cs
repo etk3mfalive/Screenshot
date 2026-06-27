@@ -14,12 +14,12 @@ public class AppSettings
     // 快捷键
     public Dictionary<string, string> Hotkeys { get; set; } = new()
     {
-        ["ToggleWindow"] = "Ctrl+Shift+D",
-        ["NewPage"] = "Ctrl+Shift+N",
+        ["ToggleWindow"] = "Ctrl+D",
+        ["NewPage"] = "Ctrl+N",
         ["Undo"] = "Ctrl+Z",
         ["Redo"] = "Ctrl+Y",
-        ["EraserMode"] = "Ctrl+Shift+E",
-        ["CopyToClipboard"] = "Ctrl+Shift+C",
+        ["EraserMode"] = "Ctrl+E",
+        ["CopyToClipboard"] = "Ctrl+S",
         ["ExportPdf"] = "Ctrl+Shift+S",
         ["Quit"] = "Ctrl+Shift+Q"
     };

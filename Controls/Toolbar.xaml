@@ -122,7 +122,7 @@
                     Click="BtnRedo_Click"/>
 
             <ToggleButton x:Name="BtnEraser" Style="{StaticResource ToolToggleButton}"
-                          Content="🧹" ToolTip="橡皮擦 (Ctrl+Shift+E)"
+                          Content="🧹" ToolTip="橡皮擦 (Ctrl+E)"
                           Click="BtnEraser_Click"/>
 
             <Separator Width="1" Margin="6,4" Background="#55FFFFFF"/>
