@@ -98,6 +98,8 @@ public partial class MainWindow : Window
         ToolbarControl.RedoRequested += () => DrawCanvasControl.Redo();
         ToolbarControl.ClipboardRequested += CopyToClipboard;
         ToolbarControl.NewPageRequested += NewPage;
+        ToolbarControl.PrevPageRequested += () => SwitchPage(-1);
+        ToolbarControl.NextPageRequested += () => SwitchPage(1);
         ToolbarControl.ExportPdfRequested += ExportCurrentPdf;
         ToolbarControl.ExportAllPdfRequested += ExportAllPdf;
         ToolbarControl.SettingsRequested += OpenSettings;
@@ -116,7 +118,8 @@ public partial class MainWindow : Window
             {
                 case "ToggleWindow": ToggleWindow(); break;
                 case "NewPage": NewPage(); break;
-                case "ExportPdf": ExportCurrentPdf(); break;
+                case "ExportPdf": ExportAllPdf(); break;
+                case "ExportCurrentPdf": ExportCurrentPdf(); break;
                 case "ExportAllPdf": ExportAllPdf(); break;
                 case "Settings": OpenSettings(); break;
                 case "Quit":
@@ -184,6 +187,7 @@ public partial class MainWindow : Window
         _pages.Add(page);
         _currentPageIndex = 0;
         DrawCanvasControl.SetPage(page);
+        UpdatePageLabel();
     }
 
     private void NewPage()
@@ -193,6 +197,24 @@ public partial class MainWindow : Window
         _currentPageIndex = _pages.Count - 1;
         DrawCanvasControl.SetPage(page);
         DrawCanvasControl.ClearUndoHistory();
+        UpdatePageLabel();
+    }
+
+    private void SwitchPage(int delta)
+    {
+        if (_pages.Count < 2) return;
+        int newIndex = _currentPageIndex + delta;
+        if (newIndex < 0 || newIndex >= _pages.Count) return;
+
+        // 保存当前页状态后切换
+        _currentPageIndex = newIndex;
+        DrawCanvasControl.SetPage(_pages[_currentPageIndex]);
+        UpdatePageLabel();
+    }
+
+    private void UpdatePageLabel()
+    {
+        ToolbarControl.UpdatePageLabel(_currentPageIndex + 1, _pages.Count);
     }
 
     #endregion
@@ -324,7 +346,8 @@ public partial class MainWindow : Window
                 case "Redo": DrawCanvasControl.Redo(); break;
                 case "EraserMode": ToolbarControl.ToggleEraser(); break;
                 case "CopyToClipboard": CopyToClipboard(); break;
-                case "ExportPdf": ExportCurrentPdf(); break;
+                case "ExportPdf": ExportAllPdf(); break;
+                case "ExportCurrentPdf": ExportCurrentPdf(); break;
                 case "Quit":
                     _hotkeyService?.Dispose();
                     _trayService?.Dispose();
@@ -346,7 +369,22 @@ public partial class MainWindow : Window
 
     private void Window_KeyDown(object sender, KeyEventArgs e)
     {
-        if (e.Key == Key.Escape) HideToTray();
+        if (e.Key == Key.Escape) { HideToTray(); return; }
+
+        // 数字键 1-0 切换到对应页面
+        int pageNum = e.Key switch
+        {
+            Key.D1 => 1, Key.D2 => 2, Key.D3 => 3, Key.D4 => 4, Key.D5 => 5,
+            Key.D6 => 6, Key.D7 => 7, Key.D8 => 8, Key.D9 => 9, Key.D0 => 10,
+            _ => -1
+        };
+
+        if (pageNum > 0 && pageNum <= _pages.Count)
+        {
+            _currentPageIndex = pageNum - 1;
+            DrawCanvasControl.SetPage(_pages[_currentPageIndex]);
+            UpdatePageLabel();
+        }
     }
 
     private void MainWindow_Closing(System.ComponentModel.CancelEventArgs e)

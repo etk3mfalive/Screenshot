@@ -25,6 +25,8 @@ public partial class Toolbar : UserControl
     public event Action? ClipboardRequested;
     public event Action? SettingsRequested;
     public event Action? HideRequested;
+    public event Action? PrevPageRequested;
+    public event Action? NextPageRequested;
 
     #endregion
 
@@ -158,10 +160,11 @@ public partial class Toolbar : UserControl
 
     private void BtnAddColor_Click(object sender, RoutedEventArgs e)
     {
-        // 简化的颜色选择：在当前颜色附近生成变体
         var dialog = new WF.ColorDialog
         {
-            Color = SD.Color.FromArgb(_currentColor.R, _currentColor.G, _currentColor.B)
+            Color = SD.Color.FromArgb(_currentColor.R, _currentColor.G, _currentColor.B),
+            FullOpen = true,
+            AllowFullOpen = true
         };
 
         if (dialog.ShowDialog() == WF.DialogResult.OK)
@@ -224,11 +227,31 @@ public partial class Toolbar : UserControl
     private void BtnNewPage_Click(object sender, RoutedEventArgs e) => NewPageRequested?.Invoke();
     private void BtnExportPdf_Click(object sender, RoutedEventArgs e)
     {
-        // 右键导出全部，左键导出当前
-        if (System.Windows.Input.Keyboard.Modifiers == ModifierKeys.Shift)
-            ExportAllPdfRequested?.Invoke();
-        else
+        if (Keyboard.Modifiers == ModifierKeys.Shift)
             ExportPdfRequested?.Invoke();
+        else
+            ExportAllPdfRequested?.Invoke();
+    }
+
+    private void BtnPrevPage_Click(object sender, RoutedEventArgs e) => PrevPageRequested?.Invoke();
+    private void BtnNextPage_Click(object sender, RoutedEventArgs e) => NextPageRequested?.Invoke();
+
+    /// <summary>更新页码显示，仅多页时可见</summary>
+    public void UpdatePageLabel(int current, int total)
+    {
+        if (total <= 1)
+        {
+            PageLabel.Visibility = Visibility.Collapsed;
+            BtnPrevPage.Visibility = Visibility.Collapsed;
+            BtnNextPage.Visibility = Visibility.Collapsed;
+        }
+        else
+        {
+            PageLabel.Text = $"{current}/{total}";
+            PageLabel.Visibility = Visibility.Visible;
+            BtnPrevPage.Visibility = Visibility.Visible;
+            BtnNextPage.Visibility = Visibility.Visible;
+        }
     }
     private void BtnSettings_Click(object sender, RoutedEventArgs e) => SettingsRequested?.Invoke();
     private void BtnHide_Click(object sender, RoutedEventArgs e) => HideRequested?.Invoke();

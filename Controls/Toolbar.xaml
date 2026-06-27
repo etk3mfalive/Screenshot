@@ -130,9 +130,16 @@
             <!-- 页面操作 -->
             <Button Style="{StaticResource ToolButton}" Content="📋" ToolTip="复制到剪贴板"
                     Click="BtnClipboard_Click"/>
-            <Button Style="{StaticResource ToolButton}" Content="📄" ToolTip="新建页面"
+            <Button Style="{StaticResource ToolButton}" Content="📄" ToolTip="新建页面 (Ctrl+Shift+N)"
                     Click="BtnNewPage_Click"/>
-            <Button Style="{StaticResource ToolButton}" Content="📑" ToolTip="导出 PDF (Ctrl+Shift+S)"
+            <Button Style="{StaticResource ToolButton}" Content="◀" ToolTip="上一页"
+                    Click="BtnPrevPage_Click" x:Name="BtnPrevPage"/>
+            <TextBlock x:Name="PageLabel" Text="1/1" Foreground="White"
+                       VerticalAlignment="Center" Margin="4,0" FontSize="12"
+                       Visibility="Collapsed"/>
+            <Button Style="{StaticResource ToolButton}" Content="▶" ToolTip="下一页"
+                    Click="BtnNextPage_Click" x:Name="BtnNextPage"/>
+            <Button Style="{StaticResource ToolButton}" Content="📑" ToolTip="导出全部页面 PDF (Ctrl+Shift+S)，Shift+点击导出当前页"
                     Click="BtnExportPdf_Click"/>
 
             <Separator Width="1" Margin="6,4" Background="#55FFFFFF"/>

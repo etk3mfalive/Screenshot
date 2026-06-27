@@ -133,7 +133,9 @@ public class DrawCanvas : Canvas
         {
             if (CurrentTool == ToolType.Eraser)
             {
+                _isDrawing = true;
                 EraseAtPoint(e.GetPosition(this));
+                CaptureMouse();
                 return;
             }
 
@@ -160,10 +162,13 @@ public class DrawCanvas : Canvas
 
     private void OnMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
     {
-        if (!_isDrawing || _currentStroke == null) return;
+        if (!_isDrawing) return;
 
         _isDrawing = false;
         ReleaseMouseCapture();
+
+        // 橡皮擦模式不需要后续处理
+        if (_currentStroke == null) return;
 
         // 贝塞尔平滑
         SmoothStroke(_currentStroke, _rawInput);

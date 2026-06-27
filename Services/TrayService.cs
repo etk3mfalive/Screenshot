@@ -30,8 +30,8 @@ public sealed class TrayService : IDisposable
         menu.Items.Add(new WF.ToolStripSeparator());
         menu.Items.Add("新建页面", null, (_, _) => _onAction("NewPage"));
         menu.Items.Add(new WF.ToolStripSeparator());
-        menu.Items.Add("导出当前页为 PDF", null, (_, _) => _onAction("ExportPdf"));
-        menu.Items.Add("导出所有页为 PDF", null, (_, _) => _onAction("ExportAllPdf"));
+        menu.Items.Add("导出当前页为 PDF", null, (_, _) => _onAction("ExportCurrentPdf"));
+        menu.Items.Add("导出所有页为 PDF", null, (_, _) => _onAction("ExportPdf"));
         menu.Items.Add(new WF.ToolStripSeparator());
         menu.Items.Add("设置", null, (_, _) => _onAction("Settings"));
         menu.Items.Add("退出", null, (_, _) => _onAction("Quit"));
