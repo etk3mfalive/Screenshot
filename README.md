@@ -4,6 +4,9 @@
 
 > 开发环境：Windows 11 · .NET 8 · WPF · C#
 
+<img width="400" height="300" alt="8bac8f45-2bf6-4999-b5fc-38b1c6189b91" src="https://github.com/user-attachments/assets/8a0d3668-7a64-4aa4-84ee-723083d6a805" />
+
+
 ---
 
 ## 功能
