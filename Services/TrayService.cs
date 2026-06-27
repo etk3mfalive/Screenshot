@@ -1,3 +1,4 @@
+using System.IO;
 
 namespace ScreenPen.Services;
 
@@ -47,20 +48,29 @@ public sealed class TrayService : IDisposable
 
     private static SD.Icon GetDefaultIcon()
     {
+        try
+        {
+            var exePath = System.Reflection.Assembly.GetEntryAssembly()?.Location;
+            if (exePath != null)
+            {
+                var icoPath = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(exePath)!, "ScreenPen.ico");
+                if (File.Exists(icoPath))
+                    return new SD.Icon(icoPath);
+            }
+        }
+        catch { }
+
+        // Fallback: simple pen icon
         using var bmp = new SD.Bitmap(32, 32);
         using var g = SD.Graphics.FromImage(bmp);
         g.Clear(SD.Color.Transparent);
-
         using var pen = new SD.Pen(SD.Color.DodgerBlue, 2.5f);
         pen.StartCap = SD2D.LineCap.Round;
         pen.EndCap = SD2D.LineCap.Round;
-
         g.SmoothingMode = SD2D.SmoothingMode.AntiAlias;
         g.DrawLine(pen, 4, 28, 26, 6);
-
         using var brush = new SD.SolidBrush(SD.Color.DodgerBlue);
         g.FillEllipse(brush, 2, 26, 8, 8);
-
         return SD.Icon.FromHandle(bmp.GetHicon());
     }
 

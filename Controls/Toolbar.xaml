@@ -128,9 +128,9 @@
             <Separator Width="1" Margin="6,4" Background="#55FFFFFF"/>
 
             <!-- 页面操作 -->
-            <Button Style="{StaticResource ToolButton}" Content="📋" ToolTip="复制到剪贴板"
+            <Button Style="{StaticResource ToolButton}" Content="📋" ToolTip="复制到剪贴板 (Ctrl+S)"
                     Click="BtnClipboard_Click"/>
-            <Button Style="{StaticResource ToolButton}" Content="📄" ToolTip="新建页面 (Ctrl+Shift+N)"
+            <Button Style="{StaticResource ToolButton}" Content="📄" ToolTip="新建页面 (Ctrl+N)"
                     Click="BtnNewPage_Click"/>
             <Button Style="{StaticResource ToolButton}" Content="◀" ToolTip="上一页"
                     Click="BtnPrevPage_Click" x:Name="BtnPrevPage"/>
