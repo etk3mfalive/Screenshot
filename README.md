@@ -139,6 +139,54 @@ ScreenPen/
 
 ---
 
+## 开发工作流全记录
+
+### 阶段 1：核心骨架
+- `dotnet new wpf` → 全屏透明窗口 → 透明穿透用 `#01000000` 解决 → 左键画右键穿透
+
+### 阶段 2：笔刷与交互
+- 4 种笔刷 + Chaikin 平滑 → PolyBezierSegment 点数错误→改用 PolyLineSegment
+- OnRender 不触发→改用 Path 子元素渲染
+- 托盘 + 全局热键 P/Invoke + 5 色面板
+
+### 阶段 3：编辑与导出
+- Undo/Redo 50 步 + 橡皮擦连续拖动 + 多页面 `◀ 2/3 ▶` + 数字键翻页
+- 最小化 PDF 生成 + 剪贴板 + 设置面板
+
+### 阶段 4：打磨
+- DPI 缩放：物理像素→SystemParameters DIP
+- 截图背景→实时透明桌面
+- 笔刷非线性：`(x/100)² × 50`
+- 快捷键精简：Ctrl+D/N/E/S
+
+### 阶段 5：图标与发布
+- 程序化生成→用户 PNG→手动 ICO 头+PNG 数据
+- 10 个 commit 推送到 GitHub
+
+### commit 历史
+```
+c47a6ef Fix icon: proper ICO wrapper with 256x256 PNG data
+1595f96 Use user-provided PNG as app icon
+c175cf7 Brighter app icon: coral-to-orange gradient + white pen
+adc6f3d Fix toolbar tooltips, add app icon (blue circle + white pen)
+d888ebd Sync hotkey defaults with user config: Ctrl+D/N/E/S
+1bec002 Update README with full feature summary & latest improvements
+cc1ae10 Add README with features, shortcuts, architecture & dev notes
+3c89f36 Initial commit: ScreenPen - WPF screen annotation tool
+```
+
+### 踩坑清单
+| 坑 | 解决 |
+|----|------|
+| 透明窗口鼠标穿透 | `Background="#01000000"` |
+| PolyBezierSegment 点数不对 | PolyLineSegment |
+| OnRender 不触发 | Path 子元素 |
+| DPI 坐标错位 | SystemParameters |
+| 橡皮擦只删一下 | 按住设 _isDrawing=true |
+| ICO 126 字节空文件 | 手动写 ICO 头 + PNG |
+
+---
+
 ## License
 
 MIT
